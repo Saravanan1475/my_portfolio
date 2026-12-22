@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saravanan A | Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#11131c;color:#e2e1ee;font:15px/24px Ubuntu,Arial,sans-serif;position:relative;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #d2bbff;outline-offset:3px}
+h1,h2,h3,.logo{font-family:'Space Grotesk',Arial,sans-serif}
+h2{font-size:36px;line-height:44px;letter-spacing:-.5px}
+h3{font-size:20px;line-height:28px;font-weight:600}
+.muted{color:#ccc3d8}
+.small{font:12px/16px 'Liberation Sans',Arial,sans-serif;letter-spacing:.4px}
+.violet{color:#d2bbff}.blue{color:#adc6ff}.dim{color:#958da1}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none;z-index:-1}
+body{isolation:isolate}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header,footer{background:#0c0e16cc;backdrop-filter:blur(12px);border:0 solid #4a445566}
+header{position:sticky;top:0;z-index:9;border-bottom-width:1px;padding:0 40px}
+.bar{max-width:1200px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .bar{min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600;white-space:nowrap}
+.logo b{width:32px;height:32px;border-radius:12px;background:#7c3aed;display:grid;place-items:center;font-size:14px;color:#ede0ff}
+nav{display:flex;gap:24px;font:500 14px/20px Ubuntu,sans-serif;color:#ccc3d8;white-space:nowrap;overflow-x:auto}
+nav a:hover,footer a:hover{color:#d2bbff}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 17px;border-radius:99px;border:1px solid #4a4455;background:#1d1f28;color:#e2e1ee;font:500 14px/20px Ubuntu,sans-serif;white-space:nowrap;cursor:pointer}
+.btn svg{width:18px;height:18px}
+.btn.main{border:0;background:linear-gradient(90deg,#7c3aed,#0566d9);padding:12px 24px;color:#ede0ff;box-shadow:0 10px 15px -3px #7c3aed40}
+.btn:disabled{opacity:.6;cursor:wait}
+
+main{max-width:1200px;margin:auto;padding:0 24px}
+section{padding:65px 0 64px;border-top:1px solid #4a44554d;scroll-margin-top:64px}
+.head{margin-bottom:32px}
+.head p{text-transform:uppercase;margin-bottom:8px}
+.card{background:#191b24cc;border:1px solid #4a445599;border-radius:24px;backdrop-filter:blur(12px);padding:25px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px}
+
+.hero{border:0;padding:96px 0;align-items:center}
+.hero>div:first-child{grid-column:span 7;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.badge{display:flex;align-items:center;gap:8px;padding:7px 15px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#34d399}
+h1{font-size:56px;line-height:62px;letter-spacing:-1px}
+.round{width:44px;height:44px;justify-content:center;padding:0}
+.photo{grid-column:8/span 5;justify-self:end;width:320px;height:320px;position:relative;padding:16px}
+.photo:before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(45deg,#7c3aed,#8d36db,#0566d9);filter:blur(40px);opacity:.6}
+.ring{position:relative;width:100%;height:100%;padding:4px;border-radius:50%;background:linear-gradient(45deg,#7c3aed,#ddb7ff,#0566d9)}
+.face{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0c0e16;display:grid;place-items:center;font:700 56px 'Space Grotesk',sans-serif}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.side{grid-column:span 4}
+.about{grid-column:span 8;align-self:start;padding:33px;display:grid;gap:16px}
+dl{margin-top:24px}
+dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #4a445566}
+dl div:last-child{border:0}
+
+.icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:16px;background:#7c3aed33;border:1px solid #d2bbff4d;color:#d2bbff}
+.icon.b{background:#0566d933;border-color:#adc6ff4d;color:#adc6ff}
+.icon.p{background:#8d36db33;border-color:#ddb7ff4d;color:#ddb7ff}
+.title{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.tag{background:#282a32;border:1px solid #4a445599;border-radius:99px;padding:6px 12px;font:12px/16px 'Liberation Sans',Arial,sans-serif;letter-spacing:.4px}
+.stack{flex-direction:column;align-items:flex-start}
+
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.projects article{padding:33px;display:flex;flex-direction:column;gap:16px}
+.projects h3{font-size:24px;line-height:32px}
+ul{list-style:none;display:grid;gap:4px}
+li{display:flex;gap:8px}
+li svg{width:18px;height:18px;margin-top:3px;color:#d2bbff}
+.foot{margin-top:auto;border-top:1px solid #4a445566;padding-top:17px;display:grid;gap:16px;justify-items:start}
+
+.edu{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:33px}
+.edu>div{display:flex;gap:16px}
+.edu h3{font-size:24px;line-height:32px}
+.cert{display:flex;flex-direction:column;gap:16px}
+.cert>div{display:flex;justify-content:space-between;align-items:flex-start}
+.cert h3{margin-top:auto}
+
+.info{grid-column:span 5;display:flex;flex-direction:column;gap:16px}
+.info .card{display:flex;align-items:center;gap:16px;padding:17px}
+.info .card div:last-child{min-width:0;overflow-wrap:anywhere}
+.info .icon{border:0}
+form{grid-column:span 7;align-self:start;padding:33px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font:500 14px/20px Ubuntu,sans-serif}
+.wide{grid-column:1/-1}
+input{width:100%;height:50px;padding:0 17px;border-radius:12px;border:1px solid #4a4455;background:#0c0e16e6;color:#e2e1ee;font:15px Ubuntu,sans-serif}
+input::placeholder{color:#958da1}
+input:focus{outline:2px solid #7c3aed}
+.field{position:relative}
+.field svg{position:absolute;left:14px;top:16px;width:18px;height:18px;color:#958da1}
+.field input{padding-left:41px}
+#status{min-height:24px}
+
+footer{border-top-width:1px;padding:0 40px}
+footer .bar{padding-top:32px;padding-bottom:32px;flex-wrap:wrap}
+footer .row{gap:16px}
+
+@media(max-width:1000px){
+ header,footer{padding:0}
+ header .bar{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+ nav{order:3;width:100%}
+ .hero>div:first-child,.photo,.side,.about,.info,form{grid-column:1/-1}
+ .photo{justify-self:center}
+ .grid3{grid-template-columns:1fr 1fr}
+ .projects{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ h1{font-size:40px;line-height:46px}
+ h2{font-size:30px;line-height:38px}
+ .grid3,form{grid-template-columns:1fr}
+ .edu{flex-direction:column;align-items:flex-start}
+ .about,.projects article,.edu,form{padding:20px}
+ .photo{width:280px;height:280px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg style="display:none">
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+ <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+ <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.300.2 2.300.1 2.600.6.7 1 1.600 1 2.700 0 3.900-2.300 4.700-4.600 5 .4.3.7.9.7 1.900V21c0 .3.2.6.7.5A10 10 0 0 0 12 2"/></symbol>
+ <symbol id="in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6m0-10v.01M12 17v-6m0 2c1-3 5-3 5 0v4"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 3-3 3m6 0h4"/></symbol>
+ <symbol id="web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M14 9v11"/></symbol>
+ <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></symbol>
+ <symbol id="tree" viewBox="0 0 24 24"><path d="M3 4h6v6H3zM15 3h6v6h-6zM15 15h6v6h-6zM9 7h6M12 7v11h3"/></symbol>
+ <symbol id="ai" viewBox="0 0 24 24"><path d="M12 3 20 7v10l-8 4-8-4V7zM12 3v18M4 7l8 5 8-5"/></symbol>
+ <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8zM12 17v-6m-3 3 3-3 3 3"/></symbol>
+ <symbol id="cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-1 7 5-3 5 3-1-7"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24"><path d="M3 4l18 8-18 8 3-8zM6 12h8"/></symbol>
+</svg>
+<div class="glow" style="width:520px;height:520px;left:-160px;top:-160px;background:#7c3aed26"></div>
+<div class="glow" style="width:460px;height:460px;right:-160px;top:266px;background:#0566d926"></div>
+<div class="glow" style="width:420px;height:420px;left:33%;top:380px;background:#8d36db1a"></div>
+
+<header><div class="bar">
+ <a class="logo" href="#home"><b>S</b>Saravanan A</a>
+ <nav><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+ <a class="btn" href="#contact">Hire Me</a>
+</div></header>
+
+<main>
+<section class="split hero" id="home">
+ <div>
+  <div class="card badge small"><i></i>Open to Opportunities</div>
+  <div>
+   <h1>Hi, I’m Saravanan A</h1>
+   <h3 class="violet" style="font-size:24px;line-height:32px;margin:8px 0">Full Stack Developer</h3>
+   <h3 class="blue" style="max-width:540px">Building Modern Web Experiences with Code, Creativity &amp; Innovation.</h3>
+  </div>
+  <p class="muted" style="font-size:18px;line-height:28px;max-width:590px">I’m a Computer Science Engineering graduate passionate about building modern web applications, solving real-world problems, and exploring emerging technologies.</p>
+  <div class="row" style="gap:16px">
+   <a class="btn main" href="#projects">View Projects<svg><use href="#down"/></svg></a>
+   <a class="btn" style="padding:13px 25px" href="resume.pdf" download><svg><use href="#dl"/></svg>Download Resume</a>
+  </div>
+  <div class="row" style="gap:16px">
+   <a class="btn round" href="#" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+   <a class="btn round" href="#" aria-label="LinkedIn"><svg><use href="#in"/></svg></a>
+   <span class="small muted">Tamil Nadu, India</span>
+  </div>
+ </div>
+ <div class="photo"><div class="ring"><div class="face">SA<img src="profile.png" alt="Saravanan A" onerror="this.remove()"></div></div></div>
+</section>
+
+<section class="split" id="about">
+ <div class="side">
+  <div class="head" style="margin:0"><p class="small violet">About me</p><h2>Driven by Clean Code &amp; Real-World Impact</h2></div>
+  <dl class="card">
+   <div><dt class="small muted">Experience</dt><dd>Fresher</dd></div>
+   <div><dt class="small muted">Degree</dt><dd>B.E. CSE (2026)</dd></div>
+   <div><dt class="small muted">Location</dt><dd>Tamil Nadu, India</dd></div>
+  </dl>
+ </div>
+ <div class="card about muted">
+  <p style="color:#e2e1ee;font-size:18px;line-height:28px">I’m Saravanan A, a passionate Full Stack Developer and Computer Science Engineering graduate with an interest in building modern, responsive, and user-friendly web applications.</p>
+  <p>I have a foundation in Java, JavaScript, React, HTML, CSS, SQL, and Data Structures &amp; Algorithms. I enjoy solving programming challenges, learning new technologies, and developing practical solutions through real-world projects.</p>
+  <p>I have worked on projects involving AI-driven epidemic prediction, geospatial data analysis, and Java-based application development. I am continuously improving my technical skills and exploring Full Stack Development, Cloud Deployment, and Generative AI.</p>
+  <p>I am eager to begin my professional journey, contribute to innovative projects, collaborate with development teams, and deliver meaningful digital solutions.</p>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="head"><p class="small violet">Technical stack</p><h2>Skills &amp; Technologies</h2></div>
+ <div class="grid3">
+  <article class="card"><div class="title"><span class="icon"><svg><use href="#code"/></svg></span><h3>Programming</h3></div><div class="row"><span class="tag">Java</span><span class="tag">JavaScript</span></div></article>
+  <article class="card"><div class="title"><span class="icon b"><svg><use href="#web"/></svg></span><h3>Frontend Development</h3></div><div class="row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React</span><span class="tag">Tailwind CSS</span></div></article>
+  <article class="card"><div class="title"><span class="icon"><svg><use href="#db"/></svg></span><h3>Database</h3></div><div class="row"><span class="tag">SQL</span></div></article>
+  <article class="card"><div class="title"><span class="icon b"><svg><use href="#tree"/></svg></span><h3>Core Concepts</h3></div><div class="row stack"><span class="tag">Object-Oriented Programming</span><span class="tag">Data Structures &amp; Algorithms</span></div></article>
+  <article class="card"><div class="title"><span class="icon p"><svg><use href="#ai"/></svg></span><h3>AI &amp; Machine Learning</h3></div><div class="row"><span class="tag">Generative AI</span><span class="tag">Machine Learning</span></div></article>
+  <article class="card"><div class="title"><span class="icon b"><svg><use href="#cloud"/></svg></span><h3>Tools &amp; Deployment</h3></div><div class="row"><span class="tag">Cloud Deployment</span></div></article>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="head"><p class="small violet">Featured work</p><h2>Projects</h2></div>
+ <div class="projects">
+  <article class="card">
+   <div><p class="small violet">PROJECT 01</p><h3>AI-Driven Epidemic Early Warning &amp; Geospatial Outbreak Prediction System</h3></div>
+   <p class="muted">An AI-powered public health monitoring system designed to forecast disease trends, identify geographical outbreak hotspots, and classify areas based on epidemic risk levels.</p>
+   <p class="small blue">Key Features</p>
+   <ul class="muted">
+    <li><svg><use href="#check"/></svg>LSTM-based disease trend forecasting.</li>
+    <li><svg><use href="#check"/></svg>DBSCAN-based geospatial hotspot detection.</li>
+    <li><svg><use href="#check"/></svg>XGBoost-based Low, Medium and High risk classification.</li>
+    <li><svg><use href="#check"/></svg>Epidemiological, environmental and demographic data analysis.</li>
+    <li><svg><use href="#check"/></svg>Interactive Streamlit dashboard with Folium heatmaps and alerts.</li>
+   </ul>
+   <div class="foot"><div class="row"><span class="tag">Python</span><span class="tag">LSTM</span><span class="tag">DBSCAN</span><span class="tag">XGBoost</span><span class="tag">Streamlit</span><span class="tag">Folium</span></div><a class="btn" href="#">View on GitHub<svg><use href="#out"/></svg></a></div>
+  </article>
+  <article class="card">
+   <div><p class="small violet">PROJECT 02</p><h3>Java Student Management System</h3></div>
+   <p class="muted">A console-based Java application designed to manage student records efficiently using Object-Oriented Programming and the Java Collection Framework.</p>
+   <p class="small blue">Key Features</p>
+   <ul class="muted">
+    <li><svg><use href="#check"/></svg>Add student records.</li>
+    <li><svg><use href="#check"/></svg>View student details.</li>
+    <li><svg><use href="#check"/></svg>Update student information.</li>
+    <li><svg><use href="#check"/></svg>Delete student records.</li>
+    <li><svg><use href="#check"/></svg>Search students by ID &amp; prevent duplicate student IDs.</li>
+    <li><svg><use href="#check"/></svg>Store and retrieve records using file handling.</li>
+   </ul>
+   <div class="foot"><div class="row"><span class="tag">Java</span><span class="tag">OOP</span><span class="tag">ArrayList</span><span class="tag">Collection Framework</span><span class="tag">File Handling</span></div><a class="btn" href="#">View on GitHub<svg><use href="#out"/></svg></a></div>
+  </article>
+ </div>
+</section>
+
+<section id="education">
+ <div class="head"><p class="small violet">Academic background</p><h2>Education</h2></div>
+ <article class="card edu">
+  <div><span class="icon" style="width:48px;height:48px;border-radius:24px"><svg><use href="#cap"/></svg></span>
+   <div><h3>Bachelor of Engineering – Computer Science and Engineering</h3><p class="muted" style="font-size:18px;line-height:28px">Dhanalakshmi Srinivasan College of Engineering and Technology</p><p class="dim">Tamil Nadu, India</p></div>
+  </div>
+  <span class="tag violet" style="white-space:nowrap;padding:9px 17px">Graduation: 2026</span>
+ </article>
+</section>
+
+<section id="certifications">
+ <div class="head"><p class="small violet">Verified credentials</p><h2>Certifications</h2></div>
+ <div class="grid3">
+  <article class="card cert"><div><span class="icon"><svg><use href="#award"/></svg></span><span class="small blue">GUVI / HCL</span></div><h3>Full Stack Development with Generative AI</h3></article>
+  <article class="card cert"><div><span class="icon b"><svg><use href="#check"/></svg></span><span class="small blue">Microsoft</span></div><h3>Fundamentals of Front-End Coding</h3></article>
+  <article class="card cert"><div><span class="icon p"><svg><use href="#db"/></svg></span><span class="small blue">Coursera</span></div><h3>Database Management Systems</h3></article>
+ </div>
+</section>
+
+<section class="split" id="contact">
+ <div class="info">
+  <div class="head" style="margin:0 0 8px"><p class="small violet">Get in touch</p><h2>Let’s Build Something Amazing Together.</h2><p class="muted" style="text-transform:none;margin-top:8px">I’m open to Full Stack Developer opportunities, collaborations, and freelance projects. Feel free to connect with me.</p></div>
+  <a class="card" href="mailto:saravanavirgo@gmail.com"><span class="icon"><svg><use href="#mail"/></svg></span><div><p class="small dim">Email</p>saravanavirgo@gmail.com</div></a>
+  <a class="card" href="tel:+918925295299"><span class="icon b"><svg><use href="#phone"/></svg></span><div><p class="small dim">Phone</p>+91 8925295299</div></a>
+  <div class="card"><span class="icon p"><svg><use href="#pin"/></svg></span><div><p class="small dim">Location</p>Tamil Nadu, India</div></div>
+  <div class="row"><a class="btn" href="#">LinkedIn<svg><use href="#out"/></svg></a><a class="btn" href="#">GitHub<svg><use href="#out"/></svg></a></div>
+ </div>
+ <form class="card" id="contactForm">
+  <label>Name<input name="name" placeholder="Your name" autocomplete="name" required></label>
+  <label>Email<span class="field"><svg><use href="#mail"/></svg><input type="email" name="email" placeholder="you@company.com" autocomplete="email" required></span></label>
+  <label class="wide">Phone<span class="field"><svg><use href="#phone"/></svg><input type="tel" name="phone" placeholder="+91 98765 43210" autocomplete="tel" pattern="[0-9+\(\)\- ]{7,20}" title="7 to 20 digits; spaces, +, - and brackets are allowed" required></span></label>
+  <div class="wide"><button class="btn main" id="send" type="submit">Send Message<svg><use href="#send"/></svg></button></div>
+  <p class="wide" id="status" role="status"></p>
+ </form>
+</section>
+</main>
+
+<footer><div class="bar">
+ <div class="row"><span class="logo">Saravanan A</span><span style="color:#4a4455">•</span><span class="muted">Full Stack Developer</span></div>
+ <div class="row muted" style="font:500 14px Ubuntu,sans-serif"><a href="#">GitHub</a><a href="#">LinkedIn</a></div>
+ <p class="small dim">Copyright © 2026 Saravanan A. All Rights Reserved.</p>
+</div></footer>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNHGHClcPdgmRM7nAa84aJclWfGLoTfJpgDjdABgyrZziAEqcO5pI6vlzi3G7mQulmdg/exec";
+const form = document.getElementById("contactForm");
+const button = document.getElementById("send");
+const statusText = document.getElementById("status");
+
+function setStatus(message, color) {
+  statusText.textContent = message;
+  statusText.style.color = color;
+}
+
+function showSuccess() {
+  button.disabled = false;
+  form.reset();
+  setStatus("Message sent. Thank you for getting in touch.", "#34d399");
+}
+
+function showError() {
+  button.disabled = false;
+  setStatus("Message not sent. Check your connection and try again.", "#ff8a80");
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = form.elements.namedItem("name").value.trim();
+  const email = form.elements.namedItem("email").value.trim();
+  const phone = form.elements.namedItem("phone").value.trim();
+
+  if (!name || !email || !phone) {
+    setStatus("Enter your name, email and phone.", "#ff8a80");
+    return;
+  }
+
+  button.disabled = true;
+  setStatus("Sending…", "#ccc3d8");
+
+  const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+  fetch(url, { method: "GET", mode: "no-cors" })
+    .then(() => showSuccess())
+    .catch(() => showError());
+});
+</script>
+</body>
+</html>
